@@ -1,50 +1,53 @@
 # Temple of Boom
 
-**Temple of Boom** is a pixel-art platform shooter set in a moonlit ancient temple. Move through the ruins, aim at the guardians, clear each chamber, and reach the exit door before the temple claims you.
+**Temple of Boom** is a pixel-art platform shooter that sends you through winding caves beneath an ancient temple. Move across scrolling routes, avoid or fight the guardians, collect the hammer at the far end, and smash the sealed cave entrance to reach the next level.
 
 This repository contains a small React/Vite playable prototype with a custom Canvas-based game loop and a styled mission interface.
 
 ## Features
 
-- Pixel-art-inspired temple setting rendered with the HTML Canvas API
-- Platforming with movement, jumping, climbable ladders, temple platforms, and an exit door
+- Pixel-art-inspired cave setting rendered with the HTML Canvas API
+- Three-screen scrolling routes that end at sealed cave entrances; reach the far-end hammer and break the stone seal, with guardian fights optional
+- Platforming with movement, jumping, climbable ladders, rocky platforms, and cave exits
 - Mouse aiming and hold-to-fire shooting
 - Keyboard movement and shooting controls
-- Enemy guardians with different visual types: crabs, tortoises, and guardians
+- Enemy guardians with different visual types: a stompable Goomba, crabs, tortoises, and guardians
 - Health, collectible heart and ammo pickups, score, coin collection, and guardian progress HUD
-- Breakable bricks that release growth and shield power-ups
-- Guardian projectiles introduced from Chamber 6 onward with visible attack telegraphs
-- Volcanic lava crossing in Chamber 6 with rising and falling bridge steps
-- Animated gold coins placed throughout each chamber; collecting one awards 50 points and adds to the persistent coin wallet
+- Cave shrines between levels where run coins buy ammo, an extra heart, or a one-hit ward; permanent outfit coins remain banked
+- Guardian projectiles introduced from Level 6 onward with visible attack telegraphs
+- Levels 1–5 share a bright pixel-art sky with moving clouds, distant birds, grassy brick platforms, and pipe plants that pop up and retract; eggs grant a 10-second skateboard boost, while collecting broccoli makes the player slightly bigger until a hit returns them to normal
+- Level 6 has rising lava and stepping stones but no fireballs; rolling fireballs begin at Level 7 after a 10-second grace period
+- Animated gold coins placed throughout each level; collecting one awards 50 points, adds to the persistent outfit wallet, and can be spent at the next cave shrine
 - Golden Raider player dress automatically unlocks and equips after collecting 100 coins
 - Home screen, level map, pause screen, and victory screen
-- Twenty-five playable chambers in the current prototype:
-  - **Temple Gate** — Chamber 1
-  - **Lava Vault** — Chamber 2
-  - Chambers 3–25 use numbered chamber labels without separate title names
-  - Chamber 6 introduces lava, volcano scenery, and raised stepping-stone bridges
-- Responsive layout around a fixed 960 × 540 game canvas
+- Twenty-five playable cave routes in the current prototype:
+  - **Cave Entrance** — Level 1
+  - **Lava Cave** — Level 2
+  - Levels 3–25 use numbered cave-route labels
+  - Level 6 introduces lava, volcano scenery, and raised stepping-stone bridges
+- Each level spans three screen widths and is designed to take around two minutes, depending on play style
+- Responsive layout around a fixed 960 × 540 scrolling game viewport
 
 ## How to play
 
 1. Launch the game and choose **Start Game** or **Quick Start**.
-2. Move through the temple using the platforms and ladders. When you reach a ladder, hold `W` or `↑` to climb up; hold `S` or `↓` to climb down.
-3. Aim with the mouse and click or hold the left mouse button to fire.
-4. Defeat every guardian in the chamber.
-5. When the door opens, move to the door on the right and press **Up**, **W**, or **Enter** to continue.
-6. Clear all 25 chambers to win the run.
+2. Move through the caves using platforms and ladders. Each level scrolls across three sections. When you reach a ladder, hold `W` or `↑` to climb up; hold `S` or `↓` to climb down.
+3. Aim with the mouse and click or hold the left mouse button to fire. In Levels 1–5, collect a fallen bird egg for a 10-second speed boost.
+4. Cross the cave route; fight or bypass guardians as you choose. The hammer is waiting near the sealed exit.
+5. Collect the hammer, reach the sealed stone exit, and press **Up**, **W**, or **Enter** to smash it. Press again to enter the next cave.
+6. Clear all 25 levels to win the run.
 
 ### Controls
 
 | Action | Controls |
 | --- | --- |
 | Move left/right | `A` / `D` or `←` / `→` |
-| Jump | `W`, `↑`, or `Space` |
+| Jump (stomp Goombas from above) | `W`, `↑`, or `Space` |
 | Climb ladders | Hold `W` / `↑` up, or `S` / `↓` down |
 | Aim | Mouse cursor |
 | Fire | Hold left mouse button, `X`, or `J` |
 | Pause/resume | `P` |
-| Enter the exit door | `W`, `↑`, or `Enter` |
+| Use the hammer / enter the cave exit | `W`, `↑`, or `Enter` |
 
 > The on-screen controls panel lists the primary mouse and keyboard controls. Keyboard shooting with `X` and `J` is also supported.
 
@@ -96,7 +99,7 @@ npm run preview
 
 ## Technical overview
 
-The application is a React single-page app powered by Vite. The game world is drawn directly to a 960 × 540 `<canvas>` element. React manages menus, overlays, level state, pause state, HUD updates, and progression, while the Canvas loop handles player movement, collisions, projectiles, enemies, particles, and rendering.
+The application is a React single-page app powered by Vite. The scrolling game viewport is drawn directly to a 960 × 540 `<canvas>` element. React manages menus, overlays, level state, pause state, HUD updates, and progression, while the Canvas loop handles player movement, collisions, projectiles, enemies, particles, and rendering.
 
 The game currently uses no external art, audio, or game engine. Visuals are generated with Canvas drawing commands and the interface is styled with CSS.
 
@@ -104,13 +107,12 @@ The game currently uses no external art, audio, or game engine. Visuals are gene
 
 This is an early playable prototype. Some interface and gameplay elements are intentionally incomplete:
 
-- Coin progress and the highest unlocked chamber are saved in the browser; `START GAME` resumes at the highest unlocked level.
+- Coin progress and the highest unlocked level are saved in the browser; `START GAME` resumes at the highest unlocked level.
 - The mute button is present, but audio has not yet been added.
 - Ammunition is limited, but collectible ammo crates restore bullets when picked up; heart pickups restore lost health.
-- Growth power-ups increase jump height and absorb one enemy hit; shield potions block one attack.
-- From Chamber 6 onward, guardian enemies fire telegraphed projectiles that must be dodged or blocked.
+- From Level 6 onward, guardian enemies fire telegraphed projectiles that must be dodged or blocked.
 - Losing all health now shows a dedicated `Temple Lost` screen with restart and home options.
-- Levels 2–4 currently reuse the temple layout and visual treatment instead of having fully distinct environments.
+- Levels 2–4 currently reuse the same grassy platform layout while varying enemy difficulty.
 - The footer's “High Score” value currently reflects the active run score rather than a saved best score.
 
 See [`game-improvement-plan.md`](./game-improvement-plan.md) for planned improvements and design notes.

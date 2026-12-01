@@ -5,6 +5,8 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; background: #0c121e; }
 button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid #f0d487; outline-offset: 3px; }
+button:disabled { cursor: not-allowed; }
 .app-shell { min-height: 100vh; overflow: hidden; background: radial-gradient(circle at 50% 24%, #1b2941 0, #0c121e 47rem); }
 .topbar { height: 76px; max-width: 1240px; margin: 0 auto; padding: 0 36px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(123, 137, 161, .18); }
 .brand { display: flex; align-items: center; gap: 10px; color: #f0d487; text-decoration: none; font-size: 12px; line-height: .85; letter-spacing: 1.8px; font-weight: 700; }
@@ -67,6 +69,20 @@ h1 span { color: #e4bd63; }
 .shop-item-locked .shop-item-icon { border-color: #66728a; color: #7b879d; }
 .shop-item b, .shop-item small { display: block; }.shop-item b { color: #e2e5df; font-size: 10px; letter-spacing: 1px; }.shop-item small { margin-top: 4px; color: #7e8ba2; font: 8px 'DM Mono', monospace; letter-spacing: .5px; }.shop-item em { margin-left: auto; color: #e4bd63; font: 8px 'DM Mono', monospace; font-style: normal; letter-spacing: .8px; }.shop-item-locked em { color: #6b7890; }
 .shop-panel > .primary-cta { display: block; margin: 0 auto; }
+.shrine-overlay { background: linear-gradient(135deg, rgba(7, 12, 22, .9), rgba(12, 21, 34, .84)); }
+.shrine-panel { width: min(700px, calc(100% - 36px)); max-height: calc(100% - 24px); overflow-y: auto; padding: 25px 32px 20px; border: 1px solid #796b4d; background: rgba(19, 28, 46, .97); box-shadow: 9px 9px 0 rgba(8, 12, 20, .48); text-align: left; }
+.shrine-panel h2 { margin: 10px 0 7px; font-size: clamp(31px, 4.5vw, 48px); letter-spacing: -2.8px; }
+.shrine-panel h2 strong { color: #e4bd63; font-weight: 500; }
+.shrine-grid { display: grid; gap: 9px; margin: 13px 0 18px; }
+.shrine-buy { min-width: 92px; margin-left: auto; border: 1px solid #b99b56; padding: 8px 10px; background: #d5b35e; color: #172033; font: 700 9px 'DM Mono', monospace; letter-spacing: .7px; }
+.shrine-buy:hover:not(:disabled) { background: #f0d487; }
+.shrine-buy:disabled { border-color: #48566d; background: #29374d; color: #8490a4; cursor: not-allowed; }
+.shrine-item-purchased { border-color: #547a70; opacity: .75; }
+.shrine-item-purchased .shop-item-icon { border-color: #78c3a0; color: #a8e1be; }
+.auto-mode-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 13px; padding: 8px 11px; border: 1px solid #3c4a61; background: #162239; color: #a7b1c0; font: 8px 'DM Mono', monospace; letter-spacing: .7px; }
+.auto-mode-row button { border: 1px solid #71816f; padding: 6px 9px; background: #20332e; color: #b5e779; font: 8px 'DM Mono', monospace; letter-spacing: .6px; }
+.auto-mode-row button:hover { border-color: #b5e779; color: #f0f4df; }
+.shrine-panel > .primary-cta { display: block; margin: 0 auto; }
 .help-overlay { background: linear-gradient(135deg, #0c1626 0%, #15243b 100%); }
 .help-panel { position: relative; width: min(570px, calc(100% - 42px)); padding: 31px 36px 27px; border: 1px solid #59657b; background: #142239; box-shadow: 9px 9px 0 rgba(8, 12, 20, .48); text-align: left; }
 .help-panel h2 { margin: 10px 0 7px; font-size: clamp(38px, 5vw, 54px); letter-spacing: -3px; }.help-panel h2 strong { color: #e4bd63; font-weight: 500; }.help-intro { margin: 0 0 19px; color: #9ca8bb; font-size: 11px; line-height: 1.5; }
@@ -126,6 +142,9 @@ h1 span { color: #e4bd63; }
 .map-slide-content .primary-cta { padding: 9px 13px; font-size: 9px; box-shadow: 3px 3px 0 #8d6831; }
 .map-slide-content .primary-cta span { padding-left: 11px; font-size: 14px; }
 .map-slide-content .primary-cta:disabled { cursor: not-allowed; border-color: #586880; background: #39475f; color: #9aa6b9; box-shadow: 3px 3px 0 #27344a; }
+.map-autoplay-button { display: block; width: 100%; margin-top: 9px; border: 1px solid #668474; padding: 8px 10px; background: #1c302f; color: #b5e779; font: 8px 'DM Mono', monospace; letter-spacing: .7px; }
+.map-autoplay-button:hover:not(:disabled) { border-color: #b5e779; background: #263d39; }
+.map-autoplay-button:disabled { cursor: not-allowed; opacity: .55; }
 .map-arrow { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 42px; height: 52px; transform: translateY(-50%); border: 1px solid #586880; background: #16243a; color: #d9bb69; font: 35px/1 Arial, sans-serif; transition: .2s ease; }
 .map-arrow:hover:not(:disabled) { border-color: #e4bd63; background: #263852; color: #f4d986; transform: translateY(-50%) scale(1.05); }
 .map-arrow:disabled { cursor: not-allowed; opacity: .3; }
@@ -154,6 +173,8 @@ h1 span { color: #e4bd63; }
 .door-objective b { color: #e4bd63; font: 10px 'DM Mono', monospace; letter-spacing: 1px; }
 .door-objective small { margin-top: 4px; color: #a7b1c0; font: 8px 'DM Mono', monospace; letter-spacing: .4px; }
 .pause-button { position: absolute; top: 86px; right: 18px; width: 30px; height: 27px; border: 1px solid #69738a; background: rgba(13, 21, 35, .7); color: #dde1d8; font-size: 12px; }
+.auto-play-button { position: absolute; top: 86px; left: 18px; border: 1px solid #78c3a0; padding: 7px 10px; background: rgba(13, 21, 35, .88); color: #b5e779; font: 9px 'DM Mono', monospace; letter-spacing: .7px; }
+.auto-play-button:hover { border-color: #b5e779; color: #eff7d7; }
 .pause-button:hover { border-color: #e1bd69; color: #e1bd69; }
 .win-overlay { background: rgba(8, 13, 23, .78); }
 .game-over-overlay { background: rgba(8, 13, 23, .84); }
@@ -278,6 +299,9 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
   .brand { font-size: 10px; }
   .restart-button { padding: 0 8px; font-size: 9px; }
   .icon-button { width: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 @media (max-width: 440px) {
   .mission-meta { display: none; }
